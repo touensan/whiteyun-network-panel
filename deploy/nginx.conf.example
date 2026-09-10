@@ -1,0 +1,24 @@
+# Replace the domain, document root and PHP-FPM socket for your installation.
+# Configure HTTPS before enabling authentication; this HTTP block is a template.
+server {
+    listen 80;
+    server_name your-domain.example.com;
+    root /var/www/whiteyun-network-panel;
+    index index.html index.php;
+    autoindex off;
+
+    location ^~ /private/ { return 404; }
+    location ^~ /deploy/ { return 404; }
+    location = /stats.json { return 404; }
+    location ~ (^|/)\.(?!well-known/) { return 404; }
+    location ~* \.(?:sqlite(?:-wal|-shm)?|db|sql|zip|log|bak)$ { return 404; }
+    location ~* ^/(?:ai_codex\.md|AGENTS\.md|design-qa\.md)$ { return 404; }
+
+    location / { try_files $uri $uri/ =404; }
+    location ~ \.php$ {
+        try_files $uri =404;
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+        fastcgi_pass unix:/run/php/php-fpm.sock;
+    }
+}

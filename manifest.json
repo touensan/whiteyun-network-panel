@@ -1,0 +1,30 @@
+{
+  "name": "白云网络面板",
+  "short_name": "网络面板",
+  "description": "在线网络面板，提供多节点测速、实时带宽监测、流量统计与公开排行榜",
+  "lang": "zh-CN",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
+  "orientation": "any",
+  "background_color": "#000000",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "/assets/whiteyun-gray-cloud-192-v1.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/whiteyun-gray-cloud-512-v1.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

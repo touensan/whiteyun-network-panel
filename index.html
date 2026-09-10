@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="白云网络面板">
+  <meta name="description" content="白云网络面板是一款免费的在线网络面板，提供多节点网速测试、实时带宽监测、流量统计、网络信息查询与公开排行榜。">
+  <meta name="keywords" content="网络面板,白云网络面板,在线测速,网速测试,带宽监测,流量统计,网络监控">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <link rel="canonical" href="https://net.whiteyun.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="白云网络面板">
+  <meta property="og:title" content="白云网络面板 - 在线测速、流量统计与带宽监测">
+  <meta property="og:description" content="免费在线网络面板，支持多节点网速测试、实时带宽监测、流量统计、网络信息查询与公开排行榜。">
+  <meta property="og:url" content="https://net.whiteyun.com/">
+  
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="网络面板 - 白云网络面板">
+  <meta name="twitter:description" content="多节点在线测速、实时带宽监测与流量统计工具。">
+  <meta name="twitter:image" content="https://net.whiteyun.com/assets/whiteyun-gray-cloud-512-v1.png">
+  <title>白云网络面板 - 在线测速、流量统计与带宽监测</title>
+  
+  
+  <link rel="manifest" href="manifest.json?v=20260910-gray-cloud-2">
+  <link rel="stylesheet" href="assets/remixicon.css">
+  <link rel="stylesheet" href="assets/tabler.min.css">
+  <link rel="stylesheet" href="app.css?v=20260910-github-v12-24">
+<style id="whiteyun-animated-brand">
+.brand.animated-brand{width:280px;max-width:100%;gap:0}
+.brand.animated-brand .brand-mark{width:100%;height:auto;flex:0 1 auto}
+.brand.animated-brand .brand-mark img{width:100%;height:auto;object-fit:contain;filter:none}
+.brand-accessible-title{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@media(max-width:800px){.brand.animated-brand{width:180px;flex:0 1 180px}}
+</style>
+<link id="siteFavicon" rel="icon" type="image/x-icon" sizes="16x16 24x24 32x32 48x48 64x64 128x128 256x256" href="/favicon.ico?v=20260910-gray-cloud-2">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/whiteyun-gray-cloud-180-v1.png">
+<meta property="og:image" content="https://net.whiteyun.com/whiteyun-brand-icons/share-gray-cloud-512-v1.png">
+<meta property="og:image:secure_url" content="https://net.whiteyun.com/whiteyun-brand-icons/share-gray-cloud-512-v1.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="白云系列灰色白云正方形图标">
+</head>
+<body>
+  <div class="network-app" id="app">
+    <header class="app-header">
+      <a class="brand animated-brand" href="#dashboard" aria-label="白云网络面板首页">
+        <span class="brand-mark" aria-hidden="true">
+          <img class="brand-mark-light" src="assets/whiteyun-net-light-animated-v1.svg" alt="">
+          <img class="brand-mark-dark" src="assets/whiteyun-net-dark-animated-v1.svg" alt="">
+        </span>
+        <h1 class="brand-accessible-title">白云网络面板</h1>
+        
+      </a>
+      <div class="header-actions">
+        <button class="header-account-pill" id="accountFooterButton" type="button" aria-label="QQ登录或打开用户中心"><img id="headerUserAvatar" alt="" referrerpolicy="no-referrer" hidden><span id="headerAccountLabel">QQ登录</span></button>
+        <div class="header-theme-switch" role="group" aria-label="外观模式">
+          <button type="button" data-main-theme="light" aria-pressed="false">明亮</button>
+          <button type="button" data-main-theme="dark" aria-pressed="false">黑暗</button>
+        </div>
+        <button class="about-pill" id="aboutButton" type="button">关于</button>
+      </div>
+      <div class="runtime-status" aria-hidden="true">
+        <span id="globalStatusDot" class="status-dot"></span>
+        <span id="globalStatusText">等待启动</span>
+        <time id="currentTime">--:--:--</time>
+        <span id="backgroundBadge">后台关闭</span>
+      </div>
+    </header>
+
+    <main class="network-main" id="dashboard">
+      <section class="panel-card" aria-label="网络流量面板">
+        <div class="source-control">
+          <div class="control-label">
+            <span>测速地址：</span>
+            <button class="inline-icon-button" id="copyNodeButton" type="button" aria-label="复制当前节点地址" title="复制当前节点地址"><span class="asset-icon asset-copy" aria-hidden="true"></span></button>
+            <button class="inline-icon-button" id="nodeManagementButton" type="button" aria-label="管理测速地址" title="管理测速地址"><span class="asset-icon asset-edit" aria-hidden="true"></span></button>
+          </div>
+          <div class="node-picker">
+            <button class="select-trigger" id="nodeSelectButton" type="button" aria-haspopup="listbox" aria-expanded="false">
+              <span class="asset-icon asset-link" aria-hidden="true"></span>
+              <span id="nodeSelectLabel">CacheFly 长跑</span>
+              <small id="nodeSelectMeta">持续文件 · 全球节点</small>
+              <span id="selectedStatus">检测中</span>
+              <span class="asset-icon asset-chevron node-chevron" aria-hidden="true"></span>
+            </button>
+            <input id="nodeSelect" type="hidden" value="smart-auto">
+            <div class="node-popover" id="nodeMenu" role="listbox" aria-label="下载节点" hidden></div>
+          </div>
+        </div>
+
+        <div class="thread-control">
+          <label for="threadRange">线程数：<output id="threadOutput" for="threadRange">8</output></label>
+          <div class="range-control">
+            <button class="range-step" id="threadMinus" type="button" aria-label="减少线程"><i class="ri-subtract-line" aria-hidden="true"></i></button>
+            <input id="threadRange" type="range" min="1" max="64" value="8" aria-label="线程数范围">
+            <button class="range-step" id="threadPlus" type="button" aria-label="增加线程"><i class="ri-add-line" aria-hidden="true"></i></button>
+          </div>
+        </div>
+
+        <div class="dock-switches">
+          <label class="switch-row"><input id="backgroundToggle" type="checkbox"><span class="switch" aria-hidden="true"></span><span>保持后台运行</span></label>
+          <label class="switch-row"><input id="autoRunToggle" type="checkbox"><span class="switch" aria-hidden="true"></span><span>自动运行</span></label>
+        </div>
+
+        <div class="metric-grid" aria-label="流量数据">
+          <article class="metric-item">
+            <div class="metric-heading"><span>总流量</span><button class="metric-edit" type="button" data-action="open-settings" aria-label="设置流量目标"><span class="asset-icon asset-edit" aria-hidden="true"></span></button></div>
+            <i class="ri-database-2-line metric-icon" aria-hidden="true"></i>
+            <strong class="metric-value"><span id="totalValue">0.00</span><small id="totalUnit">KB</small></strong>
+          </article>
+          <article class="metric-item metric-speed">
+            <div class="metric-heading"><span>平均速度</span><button class="metric-edit" id="projectionButton" type="button" aria-label="查看用量预测"><span class="asset-icon asset-calendar" aria-hidden="true"></span></button></div>
+            <i class="ri-speed-up-line metric-icon" aria-hidden="true"></i>
+            <strong class="metric-value"><span id="averageValue">0.00</span><small id="averageUnit">MB/s</small></strong>
+            <div class="projection-popover" id="projectionPopover" role="tooltip" hidden><b>用量预测</b><span id="minuteProjection">每分钟 0 B</span><span id="hourProjection">每小时 0 B</span></div>
+          </article>
+          <article class="metric-item limit-field">
+            <div class="metric-heading"><span>带宽</span><button class="metric-edit" id="speedLimitButton" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="设置带宽上限"><span class="asset-icon asset-edit" aria-hidden="true"></span><span class="visually-hidden" id="speedLimitLabel">不限速</span></button></div>
+            <i class="ri-signal-wifi-3-line metric-icon" aria-hidden="true"></i>
+            <strong class="metric-value" id="peakValue">0.00 Mbps</strong>
+            <input id="speedLimit" type="hidden" value="0">
+            <div class="limit-popover" id="speedLimitMenu" role="listbox" aria-label="带宽上限" hidden></div>
+          </article>
+        </div>
+
+        <div class="action-zone">
+          <button class="start-button" id="startButton" type="button" aria-label="开始消耗流量">
+            <img class="start-button-play" src="assets/network-panel-play.svg" alt="">
+            <span class="run-visual" aria-hidden="true">
+              <i class="ri-loader-4-line run-spinner"></i>
+              <span class="run-core"><i class="ri-stop-fill"></i></span>
+            </span>
+            <span class="start-button-label">开始消耗流量</span>
+          </button>
+        </div>
+
+        <div class="panel-tools" aria-label="辅助功能">
+          <button id="historyButton" type="button" aria-label="查看流量排行榜" title="排行榜"><span class="asset-icon asset-bars" aria-hidden="true"></span></button>
+          <button id="fullscreenButton" type="button" aria-label="进入全屏待机" title="全屏待机"><span class="asset-icon asset-fullscreen" aria-hidden="true"></span></button>
+          <button class="chart-toggle" id="chartToggleButton" type="button" aria-expanded="false" aria-controls="speedChartPanel" aria-label="显示速度图表" title="速度图表"><span class="asset-icon asset-picture" aria-hidden="true"></span></button>
+        </div>
+
+        <section class="speed-chart-panel" id="speedChartPanel" aria-hidden="true">
+          <div class="chart-panel-heading"><strong>速度图表</strong><div><button id="chartHideButton" type="button" aria-label="隐藏速度图表"><i class="ri-eye-off-line" aria-hidden="true"></i></button><button id="chartDownloadButton" type="button" aria-label="下载速度图表"><i class="ri-download-line" aria-hidden="true"></i></button></div></div>
+          <div id="hourChart" role="img" aria-label="实时速度图表"></div>
+        </section>
+      </section>
+
+      <section class="visitor-strip" aria-label="当前访客网络信息">
+        <div class="visitor-network-card" aria-live="polite">
+          <span class="visitor-location-icon" aria-hidden="true"><i class="ri-map-pin-2-line"></i></span>
+          <div class="visitor-detail">
+            <span id="visitorLocation">正在查询网络位置</span>
+            <div class="visitor-meta"><small id="visitorAsn">多源网络信息</small><small id="visitorSource">自动选择可用数据源</small></div>
+          </div>
+          <div class="visitor-actions">
+            <span class="visitor-latency" title="独立持续测量，每 1 秒刷新"><i class="ri-timer-line" aria-hidden="true"></i><strong id="visitorLatency">--ms</strong></span>
+            <button class="visitor-ip-button" id="visitorIp" type="button" title="查看并复制 IP" aria-label="查看并复制当前 IP" disabled>
+              <i class="ri-file-copy-line" aria-hidden="true"></i><span class="visitor-ip-label">IP</span>
+              <span class="visitor-ip-tip" role="tooltip"><b id="visitorIpValue">正在识别</b><small>点击复制</small></span>
+            </button>
+            <button class="visitor-refresh-button" id="visitorRefreshButton" type="button" title="刷新网络位置" aria-label="刷新网络位置"><i class="ri-refresh-line" aria-hidden="true"></i></button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <div class="footer-status"><span><i class="status-dot"></i><b id="footerStatus">本站由白云维护 · 所有系统运行正常</b></span><span>节点：<b id="activeNodeText">CacheFly 长跑 · 全球 CDN</b></span><span>线程：<b id="footerThreads">8</b></span><span>模式：<b id="footerMode">不限速</b></span></div>
+        <a class="github-repository-link" href="https://github.com/touensan/whiteyun-network-panel" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 查看白云网络面板源码（新窗口）"><i class="ri-github-fill" aria-hidden="true"></i><span>GitHub 开源</span><i class="ri-external-link-line" aria-hidden="true"></i></a>
+      </footer>
+    </main>
+  </div>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "白云网络面板",
+    "alternateName": "网络面板",
+    "url": "https://net.whiteyun.com/",
+    "description": "免费的在线网络面板，提供多节点网速测试、实时带宽监测、流量统计和网络信息查询。",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "zh-CN",
+    "isAccessibleForFree": true,
+    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"},
+    "publisher": {"@type": "Organization", "name": "白云"}
+  }
+  </script>
+
+  <div class="chart-reservoir" aria-hidden="true">
+    <div id="speedGauge"></div><span id="gaugeValue">0.0</span><span id="gaugeUnit">Mbps</span>
+    <div id="goalChart"></div><span id="goalPercent">0%</span>
+    <div id="todayChart"></div><div id="weekChart"></div>
+  </div>
+
+  <div class="data-reservoir" aria-hidden="true">
+    <span id="todayValue">0 KB</span><span id="monthValue">0 KB</span><span id="sessionValue">0 KB</span>
+    <span id="tripSessionValue">0 KB</span><span id="tripMonthValue">0 KB</span><span id="durationValue">00:00</span>
+    <span id="goalLabel">10 TB</span><span id="goalRemaining">10 TB</span><span id="etaValue">—</span><span id="etaSub">等待实时速度</span>
+    <span id="bandwidthValue">0.00 Mbps</span><span id="totalSince">首次启动后开始累计真实流量</span><span id="monthRange">本月累计</span><span id="todayDate">今日</span>
+    <span id="todayProjection">0 KB</span><span id="yesterdayValue">0 KB</span><span id="weekTotal">0 KB</span><span id="weekAverage">0 KB</span>
+    <span id="shareMonthValue">0 KB</span><span id="shareTotalValue">0 KB</span><span id="shareDurationValue">00:00</span>
+    <span id="tripState">待启动</span>
+  </div>
+
+  <dialog class="app-dialog about-dialog" id="aboutDialog"><form method="dialog" class="dialog-card about-card"><div class="dialog-header"><h2>关于</h2><button class="icon-button" value="cancel" aria-label="关闭"><i class="ri-close-line" aria-hidden="true"></i></button></div><div class="about-content"><h3>白云网络面板</h3><p>用于真实消耗并统计浏览器下载流量，支持多节点、多线程、长期运行与本地账本。</p><h3>使用说明</h3><p><a href="#">问：数据会上传吗？</a><br>答：流量账本保存在当前浏览器；运行时只同步公开排行榜需要的流量增量、在线时长、粗略地区/运营商，以及节点 ID、线程数、限速设置和失败计数，用于匿名节点质量统计；不上传节点 URL、IP、QQ 授权令牌或登录密钥。</p><p><a href="#">问：为什么有些节点不可用？</a><br>答：下载节点需允许浏览器跨域读取，且可能受 CDN 限流影响。</p><p><a href="#">问：能添加自己的下载地址吗？</a><br>答：可以，地址需要支持 HTTPS，并允许浏览器跨域读取响应流。</p><p><a href="#">问：如何让任务长期运行？</a><br>答：可开启保持后台运行；浏览器首次播放后台音频时可能需要用户操作。</p></div><button class="secondary-button dialog-footer-button" value="cancel">关闭</button></form></dialog>
+
+  <dialog class="app-dialog" id="nodesDialog"><form method="dialog" class="dialog-card"><div class="dialog-header"><div><h2>测速地址库</h2><p id="nodeLibraryMeta">已收录多地区 CDN、云厂商与专业测速节点。</p></div><button class="icon-button" value="cancel" aria-label="关闭"><i class="ri-close-line" aria-hidden="true"></i></button></div><div class="dialog-toolbar"><label class="search-field"><i class="ri-search-line" aria-hidden="true"></i><input id="nodeSearch" type="search" placeholder="搜索节点、线路、分类或地区"></label><button class="secondary-button" id="recheckNodesButton" type="button"><i class="ri-refresh-line" aria-hidden="true"></i>重新检测</button></div><div class="dialog-node-list" id="dialogNodeList"></div><div class="custom-node-form"><h3>添加地址</h3><div class="custom-node-fields"><input id="customNodeName" type="text" maxlength="32" placeholder="节点名称"><input id="customNodeUrl" type="url" placeholder="https://example.com/large-file.bin"><button class="primary-button" id="addNodeButton" type="button"><i class="ri-add-line" aria-hidden="true"></i>保存</button></div><p>下载地址必须支持 HTTPS 并允许浏览器跨域读取响应流；“专业 / 社区测速”节点仅建议短时使用。</p></div></form></dialog>
+
+  <dialog class="app-dialog" id="historyDialog"><form method="dialog" class="dialog-card dialog-card-small"><div class="dialog-header"><div><h2>消耗记录</h2><p>最近 20 次真实运行记录</p></div><button class="icon-button" value="cancel" aria-label="关闭"><i class="ri-close-line" aria-hidden="true"></i></button></div><div class="history-list" id="historyList"></div><button class="secondary-button dialog-footer-button" id="clearHistoryButton" type="button"><i class="ri-delete-bin-6-line" aria-hidden="true"></i>清空记录</button></form></dialog>
+
+  <dialog class="app-dialog leaderboard-dialog" id="leaderboardDialog">
+    <form method="dialog" class="dialog-card leaderboard-card">
+      <div class="dialog-header leaderboard-header"><div><h2>排行榜</h2><p>公开榜单 · 游客也参与</p></div><button class="icon-button" value="cancel" aria-label="关闭排行榜"><i class="ri-close-line" aria-hidden="true"></i></button></div>
+      <div class="leaderboard-filters" id="leaderboardFilters">
+        <fieldset aria-label="排行指标">
+          <label><input type="radio" name="rankingMetric" value="total" checked><span>总流量</span></label>
+          <label><input type="radio" name="rankingMetric" value="average"><span>平均速度</span></label>
+          <label><input type="radio" name="rankingMetric" value="online"><span>在线时长</span></label>
+        </fieldset>
+        <fieldset aria-label="统计周期">
+          <label><input type="radio" name="rankingPeriod" value="hour"><span>小时</span></label>
+          <label><input type="radio" name="rankingPeriod" value="day" checked><span>天</span></label>
+          <label><input type="radio" name="rankingPeriod" value="month"><span>月</span></label>
+          <label><input type="radio" name="rankingPeriod" value="year"><span>年</span></label>
+          <label class="previous-period"><input type="checkbox" id="rankingPrevious"><span>上个统计周期</span></label>
+        </fieldset>
+        <div class="leaderboard-date-filter" id="rankingDateFilter">
+          <button class="leaderboard-date-trigger" id="rankingDateTrigger" type="button" aria-haspopup="dialog" aria-expanded="false">
+            <i class="ri-calendar-2-line" aria-hidden="true"></i><span id="rankingDateLabel">选择单日或日期区间</span><i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="ranking-calendar" id="rankingCalendar" role="dialog" aria-label="选择排行榜日期" hidden>
+            <div class="ranking-calendar-header">
+              <button id="rankingCalendarPrevious" type="button" aria-label="上个月"><i class="ri-arrow-left-s-line" aria-hidden="true"></i></button>
+              <strong id="rankingCalendarTitle">----</strong>
+              <button id="rankingCalendarNext" type="button" aria-label="下个月"><i class="ri-arrow-right-s-line" aria-hidden="true"></i></button>
+            </div>
+            <div class="ranking-calendar-week" aria-hidden="true"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+            <div class="ranking-calendar-grid" id="rankingCalendarGrid" role="grid"></div>
+            <p class="ranking-calendar-help">点一次选择单日，再点一次选择日期区间</p>
+            <div class="ranking-calendar-footer">
+              <span id="rankingCalendarSelection">请选择日期</span>
+              <div><button id="rankingDateClear" type="button">清除</button><button id="rankingDateApply" type="button" disabled>确定</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="leaderboard-table-shell" tabindex="0" aria-label="排行榜数据，可横向滚动">
+        <div class="leaderboard-table" role="table" aria-label="流量排行榜">
+          <div class="leaderboard-table-head" role="row">
+            <span role="columnheader" aria-label="排名"></span><span role="columnheader">用户</span><span role="columnheader" id="rankingValueHeader">总流量</span><span role="columnheader">运营商</span><span role="columnheader">属地</span>
+          </div>
+          <div class="leaderboard-list" id="leaderboardList" role="rowgroup"></div>
+        </div>
+      </div>
+      <p class="leaderboard-status" id="leaderboardStatus" role="status" aria-live="polite">正在加载排行榜</p>
+      <div class="leaderboard-pagination" id="leaderboardPagination" aria-label="排行榜分页">
+        <label class="leaderboard-page-size" for="rankingPageSize"><span>每页</span><select id="rankingPageSize" aria-label="每页显示数量"><option value="5">5</option><option value="10" selected>10</option><option value="15">15</option><option value="20">20</option><option value="30">30</option><option value="50">50</option><option value="100">100</option><option value="200">200</option><option value="500">500</option></select><span>条</span></label>
+        <span class="leaderboard-page-summary" id="rankingPageSummary" aria-live="polite">第 1 / 1 页 · 共 0 条</span>
+        <nav class="leaderboard-page-nav" aria-label="排行榜页码">
+          <button class="leaderboard-page-arrow" id="rankingPrevPage" type="button" aria-label="上一页" disabled><i class="ri-arrow-left-s-line" aria-hidden="true"></i></button>
+          <span class="leaderboard-page-numbers" id="rankingPageNumbers"></span>
+          <button class="leaderboard-page-arrow" id="rankingNextPage" type="button" aria-label="下一页" disabled><i class="ri-arrow-right-s-line" aria-hidden="true"></i></button>
+        </nav>
+      </div>
+      <button class="secondary-button leaderboard-user-button" id="leaderboardUserCenterButton" type="button">用户中心</button>
+    </form>
+  </dialog>
+
+  <dialog class="app-dialog user-center-dialog" id="userCenterDialog">
+    <form method="dialog" class="dialog-card user-center-card">
+      <div class="dialog-header"><h2>用户中心</h2><button class="icon-button" value="cancel" aria-label="关闭用户中心"><i class="ri-close-line" aria-hidden="true"></i></button></div>
+      <div class="user-center-loading" id="userCenterLoading"><i class="ri-loader-4-line" aria-hidden="true"></i><span>正在读取登录状态</span></div>
+      <section class="user-guest-view" id="userGuestView" hidden>
+        <div class="direct-login-icon" aria-hidden="true"><i class="ri-qq-fill"></i></div>
+        <div class="user-login-intro"><span><i class="ri-shield-keyhole-line" aria-hidden="true"></i>QQ 安全授权</span><h3>登录白云网络面板</h3><p>点击后跳转至 QQ 授权页面，完成确认后自动返回本站。</p></div>
+        <button class="qq-login-button" id="qqLoginButton" type="button"><i class="ri-external-link-line" aria-hidden="true"></i>前往 QQ 授权</button>
+        <p class="qq-privacy-note"><i class="ri-lock-2-line" aria-hidden="true"></i>授权过程由服务端安全交换；本站不保存 QQ 授权令牌或访客 IP。</p>
+      </section>
+      <section class="user-signed-view" id="userSignedView" hidden>
+        <div class="user-profile">
+          <span class="user-avatar-wrap"><img id="userAvatar" alt="QQ头像" referrerpolicy="no-referrer"><i class="ri-user-3-line" aria-hidden="true"></i></span>
+          <div><strong id="userNickname">QQ用户</strong><span id="userProviderMeta">已通过 QQ 安全登录</span></div>
+          <span class="signed-badge"><i class="ri-shield-check-line" aria-hidden="true"></i>已登录</span>
+        </div>
+        <div class="user-summary" aria-label="我的排行榜数据">
+          <div><span>累计上榜流量</span><strong id="userTotalValue">0 KB</strong></div>
+          <div><span>平均速度</span><strong id="userAverageValue">0.00 Mbps</strong></div>
+          <div><span>在线时长</span><strong id="userOnlineValue">00:00</strong></div>
+        </div>
+        <div class="user-account-details" aria-label="账号与同步信息">
+          <div><span>今日上榜</span><strong id="userTodayValue">0 KB</strong></div>
+          <div><span>本月上榜</span><strong id="userMonthValue">0 KB</strong></div>
+          <div><span>同步设备</span><strong id="userDeviceValue">0 台</strong></div>
+          <div><span>最近同步</span><strong id="userSyncValue">尚未同步</strong></div>
+          <div><span>加入时间</span><strong id="userJoinedValue">—</strong></div>
+          <div><span>排行榜</span><strong id="userRankValue">已启用</strong></div>
+        </div>
+        <p class="user-sync-note"><i class="ri-information-line" aria-hidden="true"></i>公开榜单每 30 秒同步；同一浏览器的游客记录会在登录后合并到当前账号。</p>
+        <p class="user-security-note"><i class="ri-shield-check-line" aria-hidden="true"></i><span><strong>服务端安全交换</strong>QQ 授权凭证不会下发到浏览器；排行榜仅保存账号标识哈希与统计增量。</span></p>
+        <div class="user-center-actions"><button class="secondary-button" id="myRankingButton" type="button"><i class="ri-bar-chart-2-line" aria-hidden="true"></i>我的排行</button><button class="secondary-button" id="localHistoryButton" type="button"><i class="ri-history-line" aria-hidden="true"></i>本地记录</button><button class="danger-button" id="logoutButton" type="button"><i class="ri-logout-box-r-line" aria-hidden="true"></i>退出登录</button></div>
+      </section>
+    </form>
+  </dialog>
+
+  <dialog class="app-dialog settings-dialog" id="settingsDialog"><form method="dialog" class="dialog-card settings-dialog-card"><div class="dialog-header"><div><h2>设置</h2><p>设置仅保存在当前浏览器</p></div><button class="icon-button" value="cancel" aria-label="关闭"><i class="ri-close-line" aria-hidden="true"></i></button></div><div class="settings-list"><label class="settings-row"><span><strong>浅色模式</strong><small>切换页面外观</small></span><span class="settings-toggle"><input id="lightThemeToggle" type="checkbox"><span class="switch" aria-hidden="true"></span></span></label><div class="settings-row"><span><strong>主题快捷键</strong><small>立即切换白天 / 夜间模式</small></span><button class="settings-icon-button" id="themeButton" type="button" aria-label="切换主题"><i class="ri-sun-line" aria-hidden="true"></i></button></div><label class="settings-row"><span><strong>自动重试</strong><small>下载失败后继续尝试当前节点</small></span><span class="settings-toggle"><input id="retryToggle" type="checkbox" checked><span class="switch" aria-hidden="true"></span></span></label><label class="settings-row speed-unit-setting"><span><strong>速度单位</strong><small>调整仪表与实时带宽显示</small></span><select id="speedUnitSelect" aria-label="速度单位"><option value="mbps">Mbps</option><option value="MBps">MB/s</option><option value="KBps">KB/s</option><option value="gbps">Gbps</option></select></label><label class="settings-row"><span><strong>自动切换节点</strong><small>线路连续失败时启用备用线路</small></span><span class="settings-toggle"><input id="fallbackToggle" type="checkbox" checked><span class="switch" aria-hidden="true"></span></span></label><label class="settings-row goal-setting"><span><strong>消耗目标</strong><small>用于计算进度和预计完成时间</small></span><select id="goalSelect" aria-label="消耗目标"><option value="1">1 TB</option><option value="5">5 TB</option><option value="10" selected>10 TB</option><option value="20">20 TB</option><option value="50">50 TB</option><option value="100">100 TB</option></select></label><div class="settings-row snapshot-setting"><span><strong>上次暂停数据</strong><small id="pausedSnapshotMeta">暂停后在此浏览器保留 30 天</small></span><button class="settings-reset-button" id="resetPausedSnapshotButton" type="button"><i class="ri-restart-line" aria-hidden="true"></i>手动重置</button></div></div><button class="danger-button" id="resetStatsButton" type="button"><i class="ri-delete-bin-6-line" aria-hidden="true"></i>重置全部累计数据</button></form></dialog>
+
+  <section class="standby-overlay" id="standbyOverlay" hidden aria-label="全屏待机视图">
+    <button class="standby-close" id="standbyCloseButton" type="button" aria-label="退出全屏待机"><i class="ri-close-line" aria-hidden="true"></i></button>
+    <div class="standby-content"><div class="standby-clock"><h2>白云网络面板</h2><time id="standbyTime">--:--</time><p id="standbyDate">----年--月--日</p></div><dl><div><dt>总流量</dt><dd id="standbyTotal">0 KB</dd></div><div><dt>平均速度</dt><dd id="standbyAverage">0 Mbps</dd></div><div><dt>带宽</dt><dd id="standbyBandwidth">0 Mbps</dd></div></dl></div>
+    <p class="standby-wake-status" id="standbyWakeStatus"><i class="ri-sun-line" aria-hidden="true"></i><span>正在开启亮屏保持</span></p>
+    <p class="standby-install-hint" id="standbyInstallHint" hidden><i class="ri-smartphone-line" aria-hidden="true"></i><span>要隐藏浏览器底栏：打开浏览器菜单，选择“添加到主屏幕”，再从桌面图标进入。</span></p>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <audio id="backgroundAudio" src="yy.mp3" loop preload="auto" playsinline></audio>
+  <script src="assets/echarts.min.js"></script>
+  <script src="assets/nosleep.min.js?v=0.12.0"></script>
+  <script src="app.js?v=20260910-throughput-v12-23" defer></script>
+</body>
+</html>

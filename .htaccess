@@ -1,0 +1,8 @@
+ 
+Options -Indexes
+DirectoryIndex index.html index.php
+RewriteEngine On
+RewriteRule ^(?:private|deploy|\.git|\.codex-backups)(?:/|$) - [R=404,L,NC]
+RewriteRule (^|/)\.(?!well-known/) - [R=404,L]
+RewriteRule ^(?:stats\.json|ai_codex\.md|AGENTS\.md|design-qa\.md)$ - [R=404,L,NC]
+RewriteRule \.(?:sqlite(?:-wal|-shm)?|db|sql|zip|log|bak)$ - [R=404,L,NC]
