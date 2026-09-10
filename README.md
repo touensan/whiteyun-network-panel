@@ -16,7 +16,7 @@
 
 ## 部署
 
-无需 Node.js 或前端构建，源码可直接由 Web 服务器提供。后端使用 PHP，需启用 PDO SQLite、cURL、JSON、session；管理后台另需 PDO MySQL 和 MySQL。代码兼容 PHP 7.2，但新部署请使用受维护的 PHP 版本，并自行完成环境回归。
+无需 Node.js 或前端构建，源码可直接由 Web 服务器提供。后端使用 PHP，需启用 PDO SQLite、cURL、mbstring、JSON、session；管理后台另需 PDO MySQL 和 MySQL。代码兼容 PHP 7.2，但新部署请使用受维护的 PHP 版本，并自行完成环境回归。
 
 1. 克隆仓库并创建私有配置：
 
