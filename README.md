@@ -1,5 +1,7 @@
 # 白云网络面板 · Whiteyun Network Panel
 
+**[夸克网盘离线下载](https://pan.quark.cn/s/9241b7cbb4f3)**　下载源码 ZIP 后解压，保留完整目录结构。 文件夹内附版本和 SHA-256 校验值。
+
 浏览器端网络测试与流量统计面板：多节点持续下载、实时带宽、流量账本、区域智能选点、排行榜和独立管理后台。
 
 [在线体验](https://net.whiteyun.com/) · [GitHub](https://github.com/touensan/whiteyun-network-panel) · [问题反馈](https://github.com/touensan/whiteyun-network-panel/issues)
