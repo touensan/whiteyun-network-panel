@@ -14,6 +14,14 @@
 
 实际速度受运营商、跨境线路、浏览器、设备、节点负载和 CORS 限制影响，不保证跑满带宽。后台运行和亮屏保持也受浏览器及操作系统限制。
 
+## 准备一台服务器
+
+**如果还没买服务器，我们极力推荐[雨云](https://www.rainyun.com/awa_?s=whiteyunnetworkpanel)。**
+
+[![雨云新人优惠，邀请码 awa](docs/images/rainyun-offer.png)](https://www.rainyun.com/awa_?s=whiteyunnetworkpanel)
+
+[前往雨云注册](https://www.rainyun.com/awa_?s=whiteyunnetworkpanel)（推广链接），邀请码 **`awa`**。注册未满 3 个月并绑定微信的用户可按[活动规则](https://www.rainyun.com/docs/platform/reward/agent)领取首月五折券，适用产品和实际折扣以结算页为准。
+
 ## 部署
 
 无需 Node.js 或前端构建，源码可直接由 Web 服务器提供。后端使用 PHP，需启用 PDO SQLite、cURL、mbstring、JSON、session；管理后台另需 PDO MySQL 和 MySQL。代码兼容 PHP 7.2，但新部署请使用受维护的 PHP 版本，并自行完成环境回归。
