@@ -72,3 +72,12 @@ unset ADMIN_INIT_USER ADMIN_INIT_PASSWORD
 ## 许可证与致谢
 
 本项目新增代码采用 [MIT License](LICENSE)。复用部分保留原作者版权与许可证，以 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 和 `assets/*-LICENSE` 为准。特别感谢 [NetworkPanel](https://github.com/ljxi/NetworkPanel) 的开源实现，以及 ECharts、Tabler、Remix Icon、NoSleep.js 等项目。开源许可不代表第三方节点提供持续下载服务的授权。
+
+问题反馈：[wsygxb@qq.com](mailto:wsygxb@qq.com)
+
+<details>
+<summary>微信</summary>
+
+<img src="docs/contact/wechat-feedback.jpg" width="240" alt="微信二维码">
+
+</details>
